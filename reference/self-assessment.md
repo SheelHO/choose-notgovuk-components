@@ -1,0 +1,117 @@
+# Self-assessment method
+
+Purpose: judge, from what is actually in the repo and the artefacts the team can show, how likely the service is to meet the Service Standard, and say exactly what is missing. This is a readiness check, not a substitute for a real assessment, and it never promises a pass.
+
+## Rating scale
+
+| Rating | Meaning |
+| --- | --- |
+| **Evidenced** (green) | Concrete proof is in hand: code, tests, audit, published page, research artefact. Cite it. |
+| **Needs team evidence** (amber) | The UI is consistent with the point, but proof lives outside the repo (research, metrics, process). List the exact artefacts to bring. |
+| **Gap** (red) | Something checkable is missing or wrong. Name the fix. |
+
+Never rate Evidenced from assertion. If you cannot cite a file, line, command output or document, it is at most Needs team evidence.
+
+## Step 1: Gather
+
+- Phase (alpha, beta, live) and audience (public or staff). Expectations rise with phase: beta needs an accessibility audit and assistive-technology testing, a cookies page and accessibility statement before public beta, and published performance data for live.
+- UI source root, routes, layout/shell, Sass entry, package versions (`@not-govuk/*`, govuk-frontend if present).
+- Existing artefacts: research notes, accessibility audit, analytics setup, repo visibility and licence, runbooks, statement pages.
+
+## Step 2: Run the automated audit
+
+```sh
+python3 scripts/audit-ui.py path/to/src            # human-readable
+python3 scripts/audit-ui.py path/to/src --format json
+```
+
+It scans `.tsx`, `.jsx`, `.html`, `.njk`, `.scss` and `.css` for known anti-patterns and prints file, line, rule, severity and the Service Standard point it threatens. Exit status 1 means at least one `error`. A clean run does not prove accessibility. It catches only a fraction of issues (the Design System team cites about 30% for automated tools).
+
+Fix each `error`. For each `warn`, either fix or write down the research or constraint that justifies it.
+
+## Step 3: Manual checks the script cannot do
+
+Do these against the running app (desktop and mobile widths, keyboard only, 200% zoom, JS disabled where the pattern supports it):
+
+- One question per page. The `h1` is the question. Back link on question pages. No breadcrumbs with a back link.
+- Submit with empty and invalid input. An error summary appears at the top with focus on it, headed "There is a problem", each item links to its field, the page title starts with "Error:", inline messages match the summary, user input is kept.
+- Tab order matches visual order. Focus is visible and not hidden. Skip link works and targets `main`.
+- Check answers page exists before submission where answers are collected, with change links that have hidden context.
+- Confirmation page: panel, reference number, what happens next, contact route, feedback.
+- Failure pages exist and are plain: page not found, problem with the service, service unavailable, session timeout.
+- Cookies page and consent behaviour are in place if any non-essential cookie is set.
+- Phase banner on service.gov.uk services in alpha or beta.
+- Alternative route is visible: phone, post or assisted digital, with hours and cost.
+- Content: sentence case, plain English, descriptive links, button labels name the action, no jargon or internal codes in user messages.
+- A screen reader pass on at least one key flow, and a test at 320px width.
+
+## Step 4: Score the 14 points
+
+Use this table. "UI evidence" is what you can check from the repo and running app. "Bring" is what the team must supply.
+
+| # | Point | UI evidence you can check | Bring (team evidence) |
+| --- | --- | --- | --- |
+| 1 | Understand users and needs | Research-driven copy; analytics hooks present | Research plan and findings, personas or needs in users' words, research with people with access needs |
+| 2 | Solve a whole problem | Start and end links, no dead ends, no duplicate data entry, adjacent-service links | Journey map before and after the service, scope rationale, alternatives considered |
+| 3 | Join up across channels | Phone, post and assisted-digital route shown; wording matches letters and emails | Offline touchpoints tested, front-line staff involvement, channel plans |
+| 4 | Simple to use | Design System patterns followed, audit script clean, mobile layouts, error handling complete, content rules met | Usability test results across rounds and devices, task success evidence |
+| 5 | Everyone can use it | Semantic HTML, labels, focus, contrast, error pattern, no placeholder labels, WCAG 2.2 checks, accessibility statement page, Welsh/other language if applicable | Independent audit against WCAG 2.2 AA with fixes verified, assistive-technology user testing on the real build, assisted digital support |
+| 6 | Multidisciplinary team | n/a | Roles including content designer, interaction designer, researcher, service owner; post-live resourcing |
+| 7 | Agile ways of working | Small, frequent commits and releases visible in history | Ways of working, governance, show-and-tells, roadmap |
+| 8 | Iterate and improve frequently | Component-based UI, tests, CI that make change cheap | Changes made because of research or analytics, a cadence, a backlog |
+| 9 | Secure and private | No secrets in client code, dependency audit, secure cookies, CSP, minimal data collection, no sensitive data in URLs or logs, usable security flows | Threat model, security plan, DPIA, pen test, third-party due diligence |
+| 10 | Success and performance data | Analytics events for start, completion, drop-off, errors, with consent handled | KPI framework tied to user needs, baselines, cost per transaction, published data plan |
+| 11 | Right tools and technology | Standard HTML/CSS/JS, progressive enhancement where practical, performance budget | Build-or-buy decisions, total cost of ownership, legacy plan, AI use disclosure |
+| 12 | Open source code | Repo visibility, licence file, no secrets | Open repo from alpha or beta, or an explicit reason it is closed |
+| 13 | Open standards, common components, patterns | Official components and patterns used; deviations listed; Unofficial components justified | Deviation log, contributions to the Design System, open data or API standards |
+| 14 | Reliable service | Error and outage pages, front-end performance, client error monitoring, cross-browser tests | Uptime and monitoring, support and operating model, handover, release process |
+
+Score each as Evidenced / Needs team evidence / Gap.
+
+## Step 5: Overall readiness view
+
+Use cautious language:
+
+- **No UI blockers found**: audit clean, manual checks pass, no Gap on 4, 5, 13.
+- **UI blockers**: any Gap on 4, 5 or 13, or any audit error. These are the points most within the build team's control.
+- **Not ready to assess**: any of 1, 5, 10 with no evidence at all for the phase. These were the common Not met ratings in the sample (accessibility audit missing, no live-user research, no performance framework).
+
+Always add: "Whether the service passes depends on evidence from research, the team and operations that this check cannot see."
+
+## Step 6: Report template
+
+```markdown
+# Service Standard self-assessment: <service>, <phase>, <date>
+
+**Scope checked:** <routes/paths>, <versions>, <what was run>
+**Overall:** <No UI blockers found | UI blockers | Not ready to assess> (not a guarantee of passing)
+
+## Rating by point
+| # | Point | Rating | Evidence or gap | Fix or bring |
+| --- | --- | --- | --- | --- |
+| 1 | ... | Needs team evidence | ... | ... |
+...
+
+## Automated audit
+<counts of error/warn/info by rule; link to JSON>
+
+## Top fixes, in order
+1. <fix> (point N, file:line)
+...
+
+## Evidence the team should bring
+- <artefact> (point N)
+
+## Assumptions and limits
+- <anything inferred, not verified; what was not tested>
+```
+
+## Step 7: Fix and re-run
+
+Fix the Gaps the UI can fix, re-run the audit and the manual checks, and update the report with what changed. Stop and ask only when a fix needs a product or policy decision (for example, whether a data item is needed at all).
+
+## Phase expectations (from the Service Manual)
+
+- **Alpha:** prototypes testing the riskiest assumptions; research and needs; whole-problem scoping. Prototype on core components so research is not wasted.
+- **Beta:** capacity to iterate; early performance data; accessibility audit, assistive-technology research and fixes; cookies page and accessibility statement before public beta; non-digital channels planned; secure and open code. Allow at least six weeks to book an assessment.
+- **Live:** run at scale in public beta first; published performance data; accessibility statement; evidence of continuing improvement and reliable operation. Live expectations beyond the Service Manual's beta guidance are partly inferred from the standard.
