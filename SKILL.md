@@ -1,6 +1,6 @@
 ---
 name: notgovuk-service-ui
-description: Build or review government service UI with NotGovUK React components, following GOV.UK Design System patterns and the 14-point Service Standard, then self-assess likely service-assessment readiness. Use for public or internal gov-style services, off gov.uk domains, Home Office and other departments.
+description: Turn a described user journey into government service UI built with NotGovUK React components, designed from GOV.UK Design System patterns and Service Manual guidance, then self-assess readiness against the 14-point Service Standard. Use for public or internal gov-style services, off gov.uk domains, Home Office and other departments.
 version: 4
 updated: "2026-11-30"
 ---
@@ -9,8 +9,10 @@ updated: "2026-11-30"
 
 Two jobs in one skill:
 
-1. **Build** accessible, assessable UI with NotGovUK components, using GOV.UK Design System patterns and content rules.
+1. **Build** accessible, assessable UI from a user journey. The person describes the journey; the skill decides the service shape, page sequence, patterns and components, so they do not have to research component choice.
 2. **Self-assess** the result against the Service Standard and say honestly how likely it is to pass, and what is missing.
+
+**Where decisions come from.** Service design, principles, patterns and content rules come from the GOV.UK Design System and Service Manual. NotGovUK is used only to pick the component that implements a pattern and to check that component's "when to use / when not to use". Never let NotGovUK's catalogue decide the design.
 
 Note on the standard: it has **14 points** (the current Service Manual list), not 12. Use all 14.
 
@@ -18,6 +20,7 @@ Note on the standard: it has **14 points** (the current Service Manual list), no
 
 | File | Use it for |
 | --- | --- |
+| [reference/journey-to-ui.md](reference/journey-to-ui.md) | **Start here.** Journey intake, service shape, page sequence, need-to-pattern-to-component table, internal-service rules, UI spec format, worked examples |
 | [reference/catalogue.md](reference/catalogue.md) | Which NotGovUK component, and when not to use it |
 | [reference/classes.md](reference/classes.md) | Exports, CSS classes, modifiers (NotGovUK v0.19.5 snapshot) |
 | [reference/source-guide.md](reference/source-guide.md) | Integration, Sass, imports, package pitfalls |
@@ -31,7 +34,7 @@ Work offline by default. Browse only to refresh a fact that may have changed (a 
 
 ## Build procedure
 
-1. **Establish context.** Department, audience (public or staff), hosting domain, stack, existing shell, phase (alpha, beta, live). Infer from the repo first; ask only if the answer changes the component or pattern choice.
+1. **Take the journey, not a component list.** Read [journey-to-ui.md](reference/journey-to-ui.md). From the person's description, infer audience, hosting domain, phase, steps and branches, data needed and why, and how often users repeat the task. Infer from the repo first; ask at most one question, only if the answer changes the design. Choose the service shape (linear, task list, eligibility check, repeat-use, staff case-working, sensitive), then write the one-row-per-page **UI spec** and show it before building, unless the request was clearly to just build.
 2. **Choose the shell.** `Header`/`GovUKPage` only on `gov.uk/[service]`, `[service].service.gov.uk` or `[blog].blog.gov.uk`. Anywhere else, `GenericHeader`/`NotGovUKPage` (Home Office: `department="home-office"`). Services on service.gov.uk must use the GDS Transport font and GOV.UK branding. Do not mimic GOV.UK branding off-domain. In an existing shell, compose parts rather than nesting a second `Page`/`<main>`.
 3. **Pick a Design System pattern before a component.** Question pages, check answers, confirmation, validation, start page, task list, ask-for-address/name/date/etc. The pattern decides page structure; the component is just a part. See design-system-practice.md section 2.
 4. **Pick components** from catalogue.md and classes.md. Use `classModifiers`, not invented props. Use package Sass, not handwritten copies. Only import real exports.

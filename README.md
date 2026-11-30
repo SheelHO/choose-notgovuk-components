@@ -7,7 +7,8 @@ It extends [choose-notgovuk-components](https://github.com/SheelHO/choose-notgov
 ## What is in it
 
 - `SKILL.md`: build procedure, self-assessment procedure, NotGovUK judgement calls and pitfalls
-- `reference/catalogue.md`, `classes.md`, `source-guide.md`: NotGovUK components, classes and integration (v0.19.5 snapshot)
+- `reference/journey-to-ui.md`: describe a user journey and get the service shape, page sequence, patterns and components, with rules from the Government Design Principles and the Service Manual, internal-service adaptations and two worked examples
+- `reference/catalogue.md`, `classes.md`, `source-guide.md`: NotGovUK components, classes and integration (v0.19.5 snapshot), used only to choose and implement components
 - `reference/design-system-practice.md`: Design System styles, patterns, components, accessibility and content rules (Frontend v6.6.0 era, researched 30 Nov 2026)
 - `reference/service-standard.md`: the 14 points, evidence expected, and UI-relevant parts
 - `reference/assessment-findings.md`: what 11 real assessment reports (Red, Amber, Green) rewarded and penalised, with report URLs
