@@ -53,6 +53,14 @@ It opens each page in a real Chrome or Chromium (set `CHROME_PATH` if needed) an
 
 It cannot test screen reader announcements, focus management driven by client script on a static render, content quality, or what real users find hard.
 
+## Step 2c: Generate the evidence pack
+
+```sh
+python3 scripts/evidence-pack.py spec.md --service "<name>" --phase <phase> --out evidence/
+```
+
+It reads the UI spec table and drafts `deviation-log.md` (every Unofficial, experimental, custom or use-with-care component and the shell), `research-questions.md` (per page, from its pattern and components) and `show-and-tell.md`. Treat the outputs as prompts. Rate point 13 Evidenced only once the deviation log is filled in with real justifications. It lists only components named in the spec, so check the built UI too (the audit script's `unofficial` rule helps).
+
 ## Step 3: Manual checks the script cannot do
 
 Do these against the running app (desktop and mobile widths, keyboard only, 200% zoom, JS disabled where the pattern supports it):
@@ -63,7 +71,8 @@ Do these against the running app (desktop and mobile widths, keyboard only, 200%
 - Check answers page exists before submission where answers are collected, with change links that have hidden context.
 - Confirmation page: panel, reference number, what happens next, contact route, feedback.
 - Failure pages exist and are plain: page not found, problem with the service, service unavailable, session timeout.
-- Cookies page and consent behaviour are in place if any non-essential cookie is set.
+- Cookies page and consent behaviour are in place if any non-essential cookie is set (structure in [content-packs.md](content-packs.md) section 1). First visit defaults to "No"; no non-essential cookie is set before consent.
+- Emails, texts and letters follow the rules in content-packs.md sections 4 and 5, and the service has one list of every message it sends.
 - Phase banner on service.gov.uk services in alpha or beta.
 - Alternative route is visible: phone, post or assisted digital, with hours and cost.
 - Content: sentence case, plain English, descriptive links, button labels name the action, no jargon or internal codes in user messages.
@@ -79,12 +88,12 @@ Use this table. "UI evidence" is what you can check from the repo and running ap
 | 2 | Solve a whole problem | Start and end links, no dead ends, no duplicate data entry, adjacent-service links | Journey map before and after the service, scope rationale, alternatives considered |
 | 3 | Join up across channels | Phone, post and assisted-digital route shown; wording matches letters and emails | Offline touchpoints tested, front-line staff involvement, channel plans |
 | 4 | Simple to use | Design System patterns followed, audit script clean, mobile layouts, error handling complete, content rules met | Usability test results across rounds and devices, task success evidence |
-| 5 | Everyone can use it | Semantic HTML, labels, focus, contrast, error pattern, no placeholder labels, WCAG 2.2 checks, accessibility statement page, Welsh/other language if applicable | Independent audit against WCAG 2.2 AA with fixes verified, assistive-technology user testing on the real build, assisted digital support |
+| 5 | Everyone can use it | Semantic HTML, labels, focus, contrast, error pattern, no placeholder labels, WCAG 2.2 checks, accessibility statement page ([content-packs.md](content-packs.md) section 2), Welsh/other language if applicable | Independent audit against WCAG 2.2 AA with fixes verified, assistive-technology user testing on the real build, assisted digital support |
 | 6 | Multidisciplinary team | n/a | Roles including content designer, interaction designer, researcher, service owner; post-live resourcing |
 | 7 | Agile ways of working | Small, frequent commits and releases visible in history | Ways of working, governance, show-and-tells, roadmap |
 | 8 | Iterate and improve frequently | Component-based UI, tests, CI that make change cheap | Changes made because of research or analytics, a cadence, a backlog |
 | 9 | Secure and private | No secrets in client code, dependency audit, secure cookies, CSP, minimal data collection, no sensitive data in URLs or logs, usable security flows | Threat model, security plan, DPIA, pen test, third-party due diligence |
-| 10 | Success and performance data | Analytics events for start, completion, drop-off, errors, with consent handled | KPI framework tied to user needs, baselines, cost per transaction, published data plan |
+| 10 | Success and performance data | Analytics events for start, completion, drop-off, errors, with consent handled (see [performance-data.md](performance-data.md) section 4) | KPI framework tied to user needs, baselines for the 4 mandatory KPIs (completion rate, user satisfaction, cost per transaction, digital take-up), published data plan, monthly publication |
 | 11 | Right tools and technology | Standard HTML/CSS/JS, progressive enhancement where practical, performance budget | Build-or-buy decisions, total cost of ownership, legacy plan, AI use disclosure |
 | 12 | Open source code | Repo visibility, licence file, no secrets | Open repo from alpha or beta, or an explicit reason it is closed |
 | 13 | Open standards, common components, patterns | Official components and patterns used; deviations listed; Unofficial components justified | Deviation log, contributions to the Design System, open data or API standards |
