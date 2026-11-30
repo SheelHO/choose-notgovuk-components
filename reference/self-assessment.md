@@ -53,6 +53,15 @@ It opens each page in a real Chrome or Chromium (set `CHROME_PATH` if needed) an
 
 It cannot test screen reader announcements, focus management driven by client script on a static render, content quality, or what real users find hard.
 
+## Step 2b+: Check the error pattern and the wording
+
+```sh
+node scripts/flow-check.mjs http://localhost:3000/full-name http://localhost:3000/event-date
+python3 scripts/content-check.py path/to/src
+```
+
+`flow-check.mjs` submits each question page empty in Chrome and checks the validation pattern, including focus on the summary and on the field, the "Error:" title, and axe on the error state. `content-check.py` checks the wording against the GOV.UK style guide. Fix each `warn`, and read each `info` and judge it. Both are static or scripted: they find likely problems and say nothing about whether users understand the service.
+
 ## Step 2c: Generate the evidence pack
 
 ```sh
@@ -87,7 +96,7 @@ Use this table. "UI evidence" is what you can check from the repo and running ap
 | 1 | Understand users and needs | Research-driven copy; analytics hooks present | Research plan and findings, personas or needs in users' words, research with people with access needs |
 | 2 | Solve a whole problem | Start and end links, no dead ends, no duplicate data entry, adjacent-service links | Journey map before and after the service, scope rationale, alternatives considered |
 | 3 | Join up across channels | Phone, post and assisted-digital route shown; wording matches letters and emails | Offline touchpoints tested, front-line staff involvement, channel plans |
-| 4 | Simple to use | Design System patterns followed, audit script clean, mobile layouts, error handling complete, content rules met | Usability test results across rounds and devices, task success evidence |
+| 4 | Simple to use | Design System patterns followed, audit and content-check scripts clean, flow-check passes on every question page, mobile layouts, error handling complete, content rules met | Usability test results across rounds and devices, task success evidence |
 | 5 | Everyone can use it | Semantic HTML, labels, focus, contrast, error pattern, no placeholder labels, WCAG 2.2 checks, accessibility statement page ([content-packs.md](content-packs.md) section 2), Welsh/other language if applicable | Independent audit against WCAG 2.2 AA with fixes verified, assistive-technology user testing on the real build, assisted digital support |
 | 6 | Multidisciplinary team | n/a | Roles including content designer, interaction designer, researcher, service owner; post-live resourcing |
 | 7 | Agile ways of working | Small, frequent commits and releases visible in history | Ways of working, governance, show-and-tells, roadmap |

@@ -28,9 +28,12 @@ OFFICIAL = {
     "ServiceNavigation", "SkipLink", "StartButton", "SummaryList", "Table", "Tabs", "Tag",
     "TaskList", "TextInput", "Textarea", "WarningText", "Hint", "Label", "Link", "SummaryCard",
     "ButtonGroup", "WidthContainer", "VisuallyHidden", "FormGroup", "Input", "CookieBanner",
-    "GovUKPage", "NotGovUKPage", "ExitThisPage", "CharacterCount", "Accordion", "Autocomplete",
-    "PasswordInput", "SubmitButton", "Radio", "Checkbox",
+    "GovUKPage", "NotGovUKPage", "SubmitButton", "Radio", "Checkbox",
 }
+# In the GOV.UK Design System but with no export and no styles in NotGovUK v0.19.5 (checked 2026-11-30).
+# Styles and script must come from the govuk-frontend package. Always record as a deviation.
+NO_NOTGOVUK = {"ExitThisPage", "CharacterCount", "Accordion", "PasswordInput", "Autocomplete",
+               "LanguageNavigation", "Feedback"}
 UNOFFICIAL = {"Aside", "Form", "FormField", "NavigationMenu", "Page", "SearchBox", "StandaloneInput"}
 EXPERIMENTAL = {"Form", "SearchBox", "StandaloneInput", "CookieBanner", "NotificationBanner"}
 # Official components that the Design System says to use sparingly or only in set places.
@@ -147,7 +150,7 @@ def parse_spec(text):
     return out
 
 
-KNOWN = OFFICIAL | UNOFFICIAL | EXPERIMENTAL | set(CAUTION) | set(SHELL)
+KNOWN = OFFICIAL | UNOFFICIAL | EXPERIMENTAL | NO_NOTGOVUK | set(CAUTION) | set(SHELL)
 KNOWN_LOOKUP = {k.lower(): k for k in KNOWN}
 
 
@@ -182,6 +185,9 @@ def component_names(cell):
 
 
 def classify(name):
+    if name in NO_NOTGOVUK:
+        return "No NotGovUK component", ("In the Design System but not in NotGovUK v0.19.5, and its styles are not in the NotGovUK stylesheet. "
+                                          "Take Sass and script from govuk-frontend, then record the deviation.")
     if name in UNOFFICIAL:
         status = "Unofficial" + (" and experimental" if name in EXPERIMENTAL else "")
         return status, "Has no GOV.UK Design System equivalent. Record the research or constraint that justifies it."

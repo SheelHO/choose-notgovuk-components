@@ -16,6 +16,9 @@ It extends [choose-notgovuk-components](https://github.com/SheelHO/choose-notgov
 - `reference/performance-data.md`: Service Standard point 10: the four mandatory KPIs and how to calculate them, a KPI framework, an analytics event plan and a plan template
 - `reference/content-packs.md`: cookies page, accessibility statement, privacy notice, email, text and letter templates, and an error and failure wording bank
 - `scripts/evidence-pack.py`: turns the UI spec table into a deviation log, research questions per page and a show-and-tell outline (no dependencies, Python 3)
+- `scripts/content-check.py`: wording check against the GOV.UK style guide (words to avoid, sentence case, "to" in ranges, no ordinal dates, no `.00`, sentences over 25 words, button and link text)
+- `scripts/flow-check.mjs`: Playwright check of the validation pattern on your running question pages
+- `tests/`: script tests (`python3 tests/test-scripts.py`) and a Playwright journey harness that runs the templates in a real browser
 - `scripts/a11y-check.mjs`: axe-core, keyboard, focus and 320px reflow checks in a real Chrome
 - `reference/self-assessment.md`: rating scale, manual checks, scoring table, report template
 - `scripts/audit-ui.py`: static scan for known anti-patterns (no dependencies, Python 3)
@@ -29,6 +32,15 @@ Pi: `git clone <this repo> ~/.pi/agent/skills/notgovuk-service-ui`. For Claude, 
 ```sh
 python3 scripts/audit-ui.py path/to/src
 python3 scripts/audit-ui.py path/to/src --format json
+```
+
+## Check the wording and the error pattern
+
+```sh
+python3 scripts/content-check.py path/to/src                 # style guide wording
+node scripts/flow-check.mjs http://localhost:3000/full-name  # error pattern in Chrome (npm install in scripts/ first)
+python3 tests/test-scripts.py                                # the skill's own script tests
+(cd tests/journey-harness && npm install && npm test)        # templates in a real browser
 ```
 
 ## Generate an evidence pack
@@ -45,5 +57,6 @@ python3 scripts/evidence-pack.py spec.md --service "<name>" --phase beta --out e
 - A repo can evidence only part of the standard. Research, team, metrics and operations need evidence from the team. The self-assessment reports "Needs team evidence" for those and never promises a pass.
 - The assessment findings come from 38 of about 503 reports, weighted to Red and Amber, so they show relative weight between points and not prevalence. Refresh them using the method at the end of `assessment-findings.md`.
 - The content packs are structure and starter wording. They are not legal advice. The privacy notice and accessibility statement need your data protection officer and accessibility lead, and the model statement's legal wording must be copied from the current source. The performance data kit reflects the Service Manual pages as read on 2026-11-30, which give no formula for the user satisfaction percentage.
-- The templates are structure and wording, not designed screens. They are typechecked and axe-checked on a static render, not tested with a screen reader or with client JavaScript.
+- The templates are structure and wording, not designed screens. They are typechecked, axe-checked on a static render, and run in Chrome by the journey harness (client rendered, Chrome only). They are not tested with a screen reader, with JavaScript off, or with real users.
+- `content-check.py` is heuristic. It follows the style guide's word lists and rules but cannot judge whether content meets user needs. The style guide sets no reading age target, so readability figures are information only.
 - Not affiliated with NotGovUK, GOV.UK or HM Government. Check current package APIs and official brand guidance before production use.
