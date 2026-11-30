@@ -12,6 +12,19 @@ Purpose: judge, from what is actually in the repo and the artefacts the team can
 
 Never rate Evidenced from assertion. If you cannot cite a file, line, command output or document, it is at most Needs team evidence.
 
+## Step 0: Does this service need an assessment?
+
+Source: [Check if you need to meet the Service Standard or get an assessment](https://www.gov.uk/service-manual/digital-by-default/scope-of-the-standard) (read 2026-11-30). Apply this before anything else, and tell the person what you concluded and why. Do not decide it for them if the facts are unknown. List what to confirm with the department's assessment team.
+
+- **Who must be assessed:** transactional services in **central government**. A service is transactional if users can exchange information, money, permission, goods or services, or submit personal information that changes a government record. This includes **internal services** used only by civil servants.
+- **Volume decides the panel, not whether to assess.** More than **100,000** transactions a year, or civil servants in more than one organisation using it: cross-government panel. Everything else that needs assessment: department panel.
+- **The 10,000 figure is a narrow exemption.** You can skip assessment only if you use an assured form-building platform **and** expect fewer than 10,000 transactions a year. The department may still require a lighter review (for example an expert design or content review).
+- **Other routes in:** a service that does not meet the criteria can ask for a voluntary assessment. If assessment is a condition of spend-control approval, it is mandatory.
+- **Adaptations:** non-transactional services (websites, calculators) need not publish the mandatory KPIs but should still collect data on task completion. Staff services can use a relaxed uptime approach with downtime outside office hours. Services not on GOV.UK can use Design System patterns but should not look like GOV.UK.
+- **Not covered by the page:** rules for local government and other public bodies (local government is pointed to peer review via the LocalGov Digital Slack channel), and who makes the final call. Say so, and point to the department assessment team (or the #standard-assessments channel on cross-government Slack if there is none).
+
+Even when no formal assessment applies, the self-assessment below is still a useful quality check.
+
 ## Step 1: Gather
 
 - Phase (alpha, beta, live) and audience (public or staff). Expectations rise with phase: beta needs an accessibility audit and assistive-technology testing, a cookies page and accessibility statement before public beta, and published performance data for live.
@@ -28,6 +41,17 @@ python3 scripts/audit-ui.py path/to/src --format json
 It scans `.tsx`, `.jsx`, `.html`, `.njk`, `.scss` and `.css` for known anti-patterns and prints file, line, rule, severity and the Service Standard point it threatens. Exit status 1 means at least one `error`. A clean run does not prove accessibility. It catches only a fraction of issues (the Design System team cites about 30% for automated tools).
 
 Fix each `error`. For each `warn`, either fix or write down the research or constraint that justifies it.
+
+## Step 2b: Run the accessibility check on the running app
+
+```sh
+cd scripts && npm install                      # axe-core + playwright-core, no browser download
+node a11y-check.mjs http://localhost:3000/ http://localhost:3000/full-name [--json]
+```
+
+It opens each page in a real Chrome or Chromium (set `CHROME_PATH` if needed) and runs axe-core with WCAG 2.0, 2.1 and 2.2 A and AA rules, a 320px reflow check, a keyboard walk (first stop should be a skip link, every stop needs a visible focus indicator, no positive tabindex), and one-h1, title and lang checks. WCAG-tied failures, keyboard problems and page-level overflow fail the check (exit 1). Best-practice-only findings and data tables that scroll sideways are reported as advice. Include error states: submit each form empty and with bad input, then check the error page too. Pages that need sign-in must be checked from an authenticated session or from rendered HTML.
+
+It cannot test screen reader announcements, focus management driven by client script on a static render, content quality, or what real users find hard.
 
 ## Step 3: Manual checks the script cannot do
 

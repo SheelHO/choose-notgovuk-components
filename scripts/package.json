@@ -1,0 +1,10 @@
+{
+  "name": "notgovuk-service-ui-scripts",
+  "private": true,
+  "type": "module",
+  "description": "Accessibility check for notgovuk-service-ui (axe-core in a real Chrome)",
+  "dependencies": {
+    "axe-core": "^4.10.0",
+    "playwright-core": "^1.50.0"
+  }
+}

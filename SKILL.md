@@ -1,7 +1,7 @@
 ---
 name: notgovuk-service-ui
 description: Turn a described user journey into government service UI built with NotGovUK React components, designed from GOV.UK Design System patterns and Service Manual guidance, then self-assess readiness against the 14-point Service Standard. Use for public or internal gov-style services, off gov.uk domains, Home Office and other departments.
-version: 4
+version: 5
 updated: "2026-11-30"
 ---
 
@@ -28,7 +28,9 @@ Note on the standard: it has **14 points** (the current Service Manual list), no
 | [reference/service-standard.md](reference/service-standard.md) | The 14 points, evidence expected, which parts the UI can influence |
 | [reference/assessment-findings.md](reference/assessment-findings.md) | What real assessment reports penalised and praised |
 | [reference/self-assessment.md](reference/self-assessment.md) | The self-assessment method, rating scale and report template |
-| [scripts/audit-ui.py](scripts/audit-ui.py) | Automated scan of source for known Design System and accessibility anti-patterns |
+| [templates/](templates/README.md) | React page templates (shell, start, question pages, check answers, confirmation, error pages, task list, case working), typechecked against `@not-govuk/components` 0.19.5 and axe-checked |
+| [scripts/audit-ui.py](scripts/audit-ui.py) | Static scan of source for known Design System and accessibility anti-patterns |
+| [scripts/a11y-check.mjs](scripts/a11y-check.mjs) | axe-core, keyboard, focus and 320px reflow checks on a running page or rendered HTML (needs `npm install` in `scripts/` and Chrome) |
 
 Work offline by default. Browse only to refresh a fact that may have changed (a Design System page, a new Service Standard report), and say so.
 
@@ -40,16 +42,17 @@ Work offline by default. Browse only to refresh a fact that may have changed (a 
 4. **Pick components** from catalogue.md and classes.md. Use `classModifiers`, not invented props. Use package Sass, not handwritten copies. Only import real exports.
 5. **Write the content.** Sentence case, one question per page, the question is the `h1`, button labels name the action, error text says what is wrong and how to fix it (rules in design-system-practice.md section 3 and 5). Prefer plain English throughout.
 6. **Cover the non-happy paths.** Validation errors, page not found, problem with the service, service unavailable, session timeout, empty states, the alternative contact route (phone, paper, assisted digital). Reports repeatedly fail services for missing these.
-7. **Implement, don't just recommend.** If asked for a page or flow, build the smallest complete vertical slice in the existing repo (routes, loaders, shell, tests). Do not invent backend writes, links, permissions or data. Mark non-working actions as non-interactive and say what blocks them. Ask only where an irreversible or genuinely ambiguous decision is involved.
-8. **Verify.** Run the app's checks, run `python3 scripts/audit-ui.py <src>`, and inspect desktop and mobile, keyboard-only, zoom, and error states. Then run the self-assessment below.
+7. **Implement, don't just recommend.** If asked for a page or flow, build the smallest complete vertical slice in the existing repo (routes, loaders, shell, tests). Start from the matching file in [templates/](templates/README.md), which uses real prop names and the right ids. Typecheck again in the target app, since versions may differ. Do not invent backend writes, links, permissions or data. Mark non-working actions as non-interactive and say what blocks them. Ask only where an irreversible or genuinely ambiguous decision is involved.
+8. **Verify.** Run the app's checks, run `python3 scripts/audit-ui.py <src>`, run `node scripts/a11y-check.mjs <urls>` on the running app including error states, and inspect desktop and mobile, keyboard-only, zoom, and error states. Then run the self-assessment below.
 
 ## Self-assessment (always finish with this)
 
 Follow [reference/self-assessment.md](reference/self-assessment.md). In short:
 
-1. Run the audit script on the UI source and fix every `error`, and every `warn` you cannot justify.
+0. **Scope first.** Work out whether the service needs an assessment (central government transactional services do, including internal ones; volume only decides the panel; the 10,000 figure is a narrow exemption). See Step 0 in self-assessment.md and tell the person what to confirm with their department's assessment team.
+1. Run the audit script on the UI source and the accessibility check on the running app, and fix every failure and every `warn` you cannot justify.
 2. Walk the 14 points. For each, rate **Evidenced**, **Needs team evidence** or **Gap**, citing files, lines or artefacts, never assertion.
-3. Report a RAG per point and an overall readiness view, then list the fixes ordered by how often assessors fail that point (point 5 accessibility, 8 iteration, 10 performance data, 4 simple to use lead the sample).
+3. Report a RAG per point and an overall readiness view, then list the fixes ordered by how often assessors fail that point. In the 38-report sample, point 5 (accessibility) was a problem in 73%, then 4 (simple to use), 1 (users), 10 (performance data) and 8 (iteration). The sample is weighted to Red and Amber, so read this as relative weight, not prevalence.
 4. Fix what the UI can fix, re-run, and report what changed.
 
 Be honest about limits. Code and UI can evidence only part of the standard. Points 1, 2, 3, 6, 7, 8, 9, 10, 12, 14 depend mainly on research, team, data and operations that a repo cannot prove. Say "Needs team evidence" and list exactly what to bring. **Never state or imply a guaranteed pass.** The right claim is "no known UI blockers found, with these evidence gaps".
