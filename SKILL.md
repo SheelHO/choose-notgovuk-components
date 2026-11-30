@@ -1,33 +1,68 @@
 ---
-name: "choose-notgovuk-components"
-description: "Choose NotGovUK React components and existing Sass classes offline using bundled component, class and usage references."
-version: 3
-created: "2026-11-27"
+name: notgovuk-service-ui
+description: Build or review government service UI with NotGovUK React components, following GOV.UK Design System patterns and the 14-point Service Standard, then self-assess likely service-assessment readiness. Use for public or internal gov-style services, off gov.uk domains, Home Office and other departments.
+version: 4
 updated: "2026-11-30"
 ---
-## When to Use
-Use when suggesting or implementing GOV.UK-inspired UI for public or internal government services, especially Home Office. Read the bundled [usage catalogue](reference/catalogue.md), [component/CSS class map](reference/classes.md) and [source guide](reference/source-guide.md). Work offline by default: these references and the installed package are sufficient to choose components and classes; do not browse the website or fetch remote source. If the installed package is newer or differs, prefer its local source.
 
-## Procedure
-1. Identify department, internal/public audience, hosting domain, user journey, stack and existing shell. Only ask for missing facts that change component choice.
-2. Choose the correct header/page variant: GOV.UK Header/GovUKPage only for eligible gov.uk hosts; GenericHeader/NotGovUKPage for off-domain departmental services. If the organisation is the Home Office, `department="home-office"` supplies a black header with purple border via package Sass. In an existing application shell, compose the header rather than nesting a second Page/main.
-3. For each need use reference/catalogue.md for when/when-not-to-use and reference/classes.md for the component's export, CSS classes and modifiers. For unfamiliar props or version differences, inspect installed package source/stories or a local NotGovUK checkout (components/<slug>/ and lib/simple-components/src/index.ts). Never require internet access for routine selection. Use built-in props/classModifiers and package styles, not handwritten CSS to mimic NotGovUK. Import only exported components.
-4. Locate the target application's Sass entry, installed packages and bundler configuration; check compilation and DOM classes before claiming a component lacks styles. Preserve its router, auth shell, skip link and single main; NotGovUK navigation uses React Foundry links and may require adaptation for other routers.
-5. Distinguish mirrored GOV.UK patterns from Unofficial, Internal and Experimental components. Validate keyboard/focus/responsive behavior; add local CSS only for actual app-specific layout not provided by upstream, and say why.
+# NotGovUK service UI (Design System + Service Standard)
 
-## Implement with minimal prompting
-- If the user asks for a page, flow, component or change, **implement it**, rather than returning a component shortlist or asking for a detailed specification. Infer domain, audience, department, stack, layout, routes, data models and existing copy from the current repo, nearby screens and linked tickets. Do not assume any organisation, host or framework without evidence.
-- Trace the existing user journey and reuse the nearest route, shell, data loader, error handling, components, styles and tests. Choose the smallest complete vertical slice: working navigation, real data where available, empty/error states and accessible form behaviour. Do not invent backend writes, permissions, links or fake data; if an action has no implementation, leave it clearly non-interactive and say what blocks it.
-- Ask only when proceeding would risk data loss/security, require an irreversible action, or force a genuinely ambiguous product decision with materially different outcomes. Otherwise make a reasonable assumption, implement, and state the assumption briefly afterward.
-- Finish by running relevant checks and inspecting the rendered page at desktop/mobile, including keyboard focus, error states and actual loaded Sass. Report what changed, what was verified and any real blocker; do not stop at a plan or a screenshot.
+Two jobs in one skill:
+
+1. **Build** accessible, assessable UI with NotGovUK components, using GOV.UK Design System patterns and content rules.
+2. **Self-assess** the result against the Service Standard and say honestly how likely it is to pass, and what is missing.
+
+Note on the standard: it has **14 points** (the current Service Manual list), not 12. Use all 14.
+
+## Offline references (read what you need, not all of it)
+
+| File | Use it for |
+| --- | --- |
+| [reference/catalogue.md](reference/catalogue.md) | Which NotGovUK component, and when not to use it |
+| [reference/classes.md](reference/classes.md) | Exports, CSS classes, modifiers (NotGovUK v0.19.5 snapshot) |
+| [reference/source-guide.md](reference/source-guide.md) | Integration, Sass, imports, package pitfalls |
+| [reference/design-system-practice.md](reference/design-system-practice.md) | Patterns, content rules, validation wording, accessibility (GOV.UK Frontend v6.6.0 era) |
+| [reference/service-standard.md](reference/service-standard.md) | The 14 points, evidence expected, which parts the UI can influence |
+| [reference/assessment-findings.md](reference/assessment-findings.md) | What real assessment reports penalised and praised |
+| [reference/self-assessment.md](reference/self-assessment.md) | The self-assessment method, rating scale and report template |
+| [scripts/audit-ui.py](scripts/audit-ui.py) | Automated scan of source for known Design System and accessibility anti-patterns |
+
+Work offline by default. Browse only to refresh a fact that may have changed (a Design System page, a new Service Standard report), and say so.
+
+## Build procedure
+
+1. **Establish context.** Department, audience (public or staff), hosting domain, stack, existing shell, phase (alpha, beta, live). Infer from the repo first; ask only if the answer changes the component or pattern choice.
+2. **Choose the shell.** `Header`/`GovUKPage` only on `gov.uk/[service]`, `[service].service.gov.uk` or `[blog].blog.gov.uk`. Anywhere else, `GenericHeader`/`NotGovUKPage` (Home Office: `department="home-office"`). Services on service.gov.uk must use the GDS Transport font and GOV.UK branding. Do not mimic GOV.UK branding off-domain. In an existing shell, compose parts rather than nesting a second `Page`/`<main>`.
+3. **Pick a Design System pattern before a component.** Question pages, check answers, confirmation, validation, start page, task list, ask-for-address/name/date/etc. The pattern decides page structure; the component is just a part. See design-system-practice.md section 2.
+4. **Pick components** from catalogue.md and classes.md. Use `classModifiers`, not invented props. Use package Sass, not handwritten copies. Only import real exports.
+5. **Write the content.** Sentence case, one question per page, the question is the `h1`, button labels name the action, error text says what is wrong and how to fix it (rules in design-system-practice.md section 3 and 5). Prefer plain English throughout.
+6. **Cover the non-happy paths.** Validation errors, page not found, problem with the service, service unavailable, session timeout, empty states, the alternative contact route (phone, paper, assisted digital). Reports repeatedly fail services for missing these.
+7. **Implement, don't just recommend.** If asked for a page or flow, build the smallest complete vertical slice in the existing repo (routes, loaders, shell, tests). Do not invent backend writes, links, permissions or data. Mark non-working actions as non-interactive and say what blocks them. Ask only where an irreversible or genuinely ambiguous decision is involved.
+8. **Verify.** Run the app's checks, run `python3 scripts/audit-ui.py <src>`, and inspect desktop and mobile, keyboard-only, zoom, and error states. Then run the self-assessment below.
+
+## Self-assessment (always finish with this)
+
+Follow [reference/self-assessment.md](reference/self-assessment.md). In short:
+
+1. Run the audit script on the UI source and fix every `error`, and every `warn` you cannot justify.
+2. Walk the 14 points. For each, rate **Evidenced**, **Needs team evidence** or **Gap**, citing files, lines or artefacts, never assertion.
+3. Report a RAG per point and an overall readiness view, then list the fixes ordered by how often assessors fail that point (point 5 accessibility, 8 iteration, 10 performance data, 4 simple to use lead the sample).
+4. Fix what the UI can fix, re-run, and report what changed.
+
+Be honest about limits. Code and UI can evidence only part of the standard. Points 1, 2, 3, 6, 7, 8, 9, 10, 12, 14 depend mainly on research, team, data and operations that a repo cannot prove. Say "Needs team evidence" and list exactly what to bring. **Never state or imply a guaranteed pass.** The right claim is "no known UI blockers found, with these evidence gaps".
+
+## NotGovUK-specific judgement calls
+
+- Assessors penalise UI that departs from core GOV.UK components without research (reports: mixed GDS and MOJ components, radios used where checkboxes were needed, custom navigation). NotGovUK's *official* components mirror the Design System. Its **Unofficial** components (Aside, Form, FormField, NavigationMenu, Page, SearchBox, StandaloneInput; Form, SearchBox and StandaloneInput are also marked experimental) have no Design System equivalent, so each needs a research or constraint justification in a beta or live assessment. Cookie banner and Notification banner are marked experimental in the catalogue, so check them against the current Design System pages. Prefer official components.
+- NotGovUK is independent and not endorsed by HM Government. The framework is work in progress. A component recommendation is not a framework migration.
+- NotGovUK tracks govuk-frontend. This skill's design guidance reflects Frontend v6.6.0 (October 2026); the class snapshot is NotGovUK v0.19.5. Check the installed versions and prefer local source when they differ.
+- Internal (staff) services are assessed too (DWP Synergy was). Do not treat "internal" as exempt from accessibility, content or research expectations.
 
 ## Pitfalls
-- Do not confuse the NotGovUK site's GOV.UK-like demo banner with permission to use GOV.UK-only branding off-domain. GenericHeader offers its own coat logo and Home Office department colour; don't fabricate a second header or purple links/buttons.
-- Do not invent props: Button uses classModifiers="secondary", not a secondary boolean; check actual umbrella exports before suggesting an import. Default logo={null} does not remove GenericHeader's default coat in v0.19.5 despite its comment.
-- Do not suggest building CSS to copy NotGovUK components: compiled Sass already supplies them. `Page` brings its own header, footer and main. GenericHeader's usage text targets public off-domain services but its department-colour examples explicitly support internal apps.
-- Bundled catalogue snapshots 57 sitemap pages; the class map snapshots source at v0.19.5. Neither guarantees newer installed versions or undocumented interactions. NotGovUK framework is experimental; a component recommendation is not a framework migration.
 
-## Verification
-1. Check selected component's documented exclusions, named export, source props and story against installed package.
-2. Confirm the package Sass entry renders expected department style and focus/keyboard behaviour in the actual application before proposing custom CSS.
-3. For internal Home Office confirm dark header and purple border without GOV.UK-only header/logotype or licensed font.
+- Do not use `Header` or the GOV.UK logo/font off gov.uk domains. `GenericHeader` default coat cannot be removed with `logo={null}` in v0.19.5.
+- Button variants use `classModifiers="secondary"`, not a boolean. `WidthContainer`, `VisuallyHidden`, `ButtonGroup` are not umbrella exports in v0.19.5.
+- `Page` brings its own header, footer, main and skip link. Do not duplicate landmarks.
+- Do not use `Panel` outside confirmation or interruption pages, `Select` as a first choice, a back link together with breadcrumbs, a notification banner for validation errors, or tabs as page navigation.
+- Do not claim a component lacks styles before checking the app's Sass entry, bundler aliases and rendered classes (source-guide.md).
+- Using the Design System does not make a service accessible. Accessibility needs an audit and assistive-technology testing with disabled users.
