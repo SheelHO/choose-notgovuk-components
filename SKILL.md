@@ -1,17 +1,17 @@
 ---
 name: "choose-notgovuk-components"
-description: "Choose and reuse NotGovUK's real React components, Sass and department themes from project context, local source and the indexed website."
-version: 2
+description: "Choose NotGovUK React components and existing Sass classes offline using bundled component, class and usage references."
+version: 3
 created: "2026-11-27"
-updated: "2026-11-27"
+updated: "2026-11-30"
 ---
 ## When to Use
-Use when suggesting or implementing GOV.UK-inspired UI for public or internal government services, especially Home Office. Read [the website catalogue](reference/catalogue.md) and [source guide](reference/source-guide.md). If local NotGovUK source isn't available, use installed package sources and live documentation.
+Use when suggesting or implementing GOV.UK-inspired UI for public or internal government services, especially Home Office. Read the bundled [usage catalogue](reference/catalogue.md), [component/CSS class map](reference/classes.md) and [source guide](reference/source-guide.md). Work offline by default: these references and the installed package are sufficient to choose components and classes; do not browse the website or fetch remote source. If the installed package is newer or differs, prefer its local source.
 
 ## Procedure
 1. Identify department, internal/public audience, hosting domain, user journey, stack and existing shell. Only ask for missing facts that change component choice.
 2. Choose the correct header/page variant: GOV.UK Header/GovUKPage only for eligible gov.uk hosts; GenericHeader/NotGovUKPage for off-domain departmental services. If the organisation is the Home Office, `department="home-office"` supplies a black header with purple border via package Sass. In an existing application shell, compose the header rather than nesting a second Page/main.
-3. For each need use reference/catalogue.md for documented when/when-not-to-use, then locate the local NotGovUK repository (if present) and read components/<slug>/ source/stories and the actual export list in lib/simple-components/src/index.ts (or installed package). Use built-in props/classModifiers and existing package styles, not handwritten CSS to mimic NotGovUK. Import only exported components; start from already installed dependencies.
+3. For each need use reference/catalogue.md for when/when-not-to-use and reference/classes.md for the component's export, CSS classes and modifiers. For unfamiliar props or version differences, inspect installed package source/stories or a local NotGovUK checkout (components/<slug>/ and lib/simple-components/src/index.ts). Never require internet access for routine selection. Use built-in props/classModifiers and package styles, not handwritten CSS to mimic NotGovUK. Import only exported components.
 4. Locate the target application's Sass entry, installed packages and bundler configuration; check compilation and DOM classes before claiming a component lacks styles. Preserve its router, auth shell, skip link and single main; NotGovUK navigation uses React Foundry links and may require adaptation for other routers.
 5. Distinguish mirrored GOV.UK patterns from Unofficial, Internal and Experimental components. Validate keyboard/focus/responsive behavior; add local CSS only for actual app-specific layout not provided by upstream, and say why.
 
@@ -25,7 +25,7 @@ Use when suggesting or implementing GOV.UK-inspired UI for public or internal go
 - Do not confuse the NotGovUK site's GOV.UK-like demo banner with permission to use GOV.UK-only branding off-domain. GenericHeader offers its own coat logo and Home Office department colour; don't fabricate a second header or purple links/buttons.
 - Do not invent props: Button uses classModifiers="secondary", not a secondary boolean; check actual umbrella exports before suggesting an import. Default logo={null} does not remove GenericHeader's default coat in v0.19.5 despite its comment.
 - Do not suggest building CSS to copy NotGovUK components: compiled Sass already supplies them. `Page` brings its own header, footer and main. GenericHeader's usage text targets public off-domain services but its department-colour examples explicitly support internal apps.
-- Site catalogue covers all 57 sitemap pages at indexing time, not every live action; destructive/submitting/external controls were not exhaustively clicked. NotGovUK framework is experimental; a component recommendation is not a framework migration.
+- Bundled catalogue snapshots 57 sitemap pages; the class map snapshots source at v0.19.5. Neither guarantees newer installed versions or undocumented interactions. NotGovUK framework is experimental; a component recommendation is not a framework migration.
 
 ## Verification
 1. Check selected component's documented exclusions, named export, source props and story against installed package.

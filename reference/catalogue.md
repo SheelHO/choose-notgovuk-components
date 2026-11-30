@@ -1,6 +1,6 @@
 # NotGovUK sitemap catalogue
 
-Indexed all 57 sitemap pages at https://not-gov.uk/sitemap (2026-11-27). This is a routing and selection index, not a copy of the documentation; follow the live links for examples, props and updates. All pages were fetched and read; HTML/React code tabs and first disclosure were exercised on component pages where present. Representative radios, checkboxes and cookie buttons were exercised; submit/destructive/external controls were not exhaustively clicked.
+Offline snapshot of 57 sitemap pages (2026-11-27). Use this for purpose and when/when-not-to-use guidance; use [classes.md](classes.md) for React exports, Sass classes and modifiers and [source-guide.md](source-guide.md) for integration details. Links below are provenance only, not required for routine component selection. This is not an exhaustive interaction specification; destructive/submitting/external controls were not exhaustively exercised.
 
 ## [About NotGovUK](https://not-gov.uk/)
 - NotGovUK is an implementation of the GOV.UK Design System in React that provides support for writing internal applications in addition to public ones. (See also: Design decisions)
@@ -10,7 +10,7 @@ Indexed all 57 sitemap pages at https://not-gov.uk/sitemap (2026-11-27). This is
 
 ## [Aside](https://not-gov.uk/components/aside) — Unofficial
 - Purpose: A component for displaying indirectly related content.
-- Use: see linked examples; no explicit use guidance on this page.
+- Use: no explicit use guidance in the snapshot; evaluate the journey and [class map](classes.md).
 - Avoid: no explicit exclusion on this page; evaluate context.
 
 ## [Back link](https://not-gov.uk/components/back-link)
@@ -24,19 +24,19 @@ Indexed all 57 sitemap pages at https://not-gov.uk/sitemap (2026-11-27). This is
 - Avoid: Do not use the breadcrumbs component on websites with a flat structure, or to show progress through a linear journey or transaction.
 
 ## [Button](https://not-gov.uk/components/button)
-- See live guidance and examples.
+- See [offline class map](classes.md) for implementation.
 - Use: Use the button component to help users carry out an action like starting an application or saving their information.
 - Avoid: no explicit exclusion on this page; evaluate context.
 
 ## [Button group](https://not-gov.uk/components/button-group) — Internal
 - Purpose: A component for grouping buttons and links on a single line. OneTwoThree
-- Use: see linked examples; no explicit use guidance on this page.
+- Use: no explicit use guidance in the snapshot; evaluate the journey and [class map](classes.md).
 - Avoid: no explicit exclusion on this page; evaluate context.
 
 ## [Checkboxes](https://not-gov.uk/components/checkboxes)
 - Purpose: Let users select one or more options by using the checkboxes component.
-- Use: Use the checkboxes component when you need to help users:
-- Avoid: Do not use the checkboxes component if users can only choose one option from a selection. In this case, use the radios component.
+- Use: When users can select one or more options.
+- Avoid: When users can only choose one option; use radios.
 
 ## [Cookie banner](https://not-gov.uk/components/cookie-banner) — Experimental
 - Purpose: Allow users to accept or reject non-essential cookies (experimental).
@@ -80,37 +80,37 @@ Indexed all 57 sitemap pages at https://not-gov.uk/sitemap (2026-11-27). This is
 
 ## [Form](https://not-gov.uk/components/form) — Unofficial / Experimental
 - Purpose: Collect user input with an unofficial, experimental form wrapper.
-- Use: see linked examples; no explicit use guidance on this page.
+- Use: no explicit use guidance in the snapshot; evaluate the journey and [class map](classes.md).
 - Avoid: no explicit exclusion on this page; evaluate context.
 
 ## [Form field](https://not-gov.uk/components/form-field) — Unofficial
 - Purpose: A component for colecting a piece of data from the user. The type of form field that is rendered will depend on the props that are supplied to it. For example, providing a few options will cause it to render as some radio buttons.
-- Use: see linked examples; no explicit use guidance on this page.
+- Use: no explicit use guidance in the snapshot; evaluate the journey and [class map](classes.md).
 - Avoid: no explicit exclusion on this page; evaluate context.
 
 ## [Form group](https://not-gov.uk/components/form-group) — Internal
 - Purpose: A group of form fields. BirthdayEnter your date of birth
-- Use: see linked examples; no explicit use guidance on this page.
+- Use: no explicit use guidance in the snapshot; evaluate the journey and [class map](classes.md).
 - Avoid: no explicit exclusion on this page; evaluate context.
 
 ## [Generic header](https://not-gov.uk/components/generic-header)
 - Purpose: Use this generic version of the header to tell users they’re using a government service that’s not part of the GOV.UK website.
-- Use: Use the Generic header component if your service is both:
-- Avoid: If your service is hosted on one of these gov.uk domains, you must use the GOV.UK header component instead:
+- Use: Use for a public government service outside GOV.UK; its department-colour options also support internal apps. Do not put navigation links in the header; use service navigation separately.
+- Avoid: On `gov.uk/[service]`, `[service].service.gov.uk` or `[blog].blog.gov.uk`, use the GOV.UK header instead.
 
 ## [GOV.UK header](https://not-gov.uk/components/header)
 - Purpose: The GOV.UK header component tells users they’re using a service on GOV.UK and lets them use GOV.UK-wide tools. Also known as the GOV.UK masthead.
-- Use: If your service is being hosted on one of these domains, use the GOV.UK header component:
-- Avoid: If your service is not hosted on one of the gov.uk domains outlined, you must not use the GOV.UK header component as it’s not considered part of GOV.UK.
+- Use: Only on `gov.uk/[service]`, `[service].service.gov.uk` or `[blog].blog.gov.uk`.
+- Avoid: Off these domains; use GenericHeader instead. Put service name/navigation in ServiceNavigation, not this header.
 
 ## [Hint](https://not-gov.uk/components/hint) — Internal
 - Purpose: Hint text for a form field. Hint text
-- Use: see linked examples; no explicit use guidance on this page.
+- Use: no explicit use guidance in the snapshot; evaluate the journey and [class map](classes.md).
 - Avoid: no explicit exclusion on this page; evaluate context.
 
 ## [Input](https://not-gov.uk/components/input) — Internal
 - Purpose: A component to allow users to enter a small, single piece of data.
-- Use: see linked examples; no explicit use guidance on this page.
+- Use: no explicit use guidance in the snapshot; evaluate the journey and [class map](classes.md).
 - Avoid: no explicit exclusion on this page; evaluate context.
 
 ## [Inset text](https://not-gov.uk/components/inset-text)
@@ -120,7 +120,7 @@ Indexed all 57 sitemap pages at https://not-gov.uk/sitemap (2026-11-27). This is
 
 ## [Label](https://not-gov.uk/components/label) — Internal
 - Purpose: A label for a form field. My label
-- Use: see linked examples; no explicit use guidance on this page.
+- Use: no explicit use guidance in the snapshot; evaluate the journey and [class map](classes.md).
 - Avoid: no explicit exclusion on this page; evaluate context.
 
 ## [Link](https://not-gov.uk/components/link) — Pseudo-component
@@ -130,7 +130,7 @@ Indexed all 57 sitemap pages at https://not-gov.uk/sitemap (2026-11-27). This is
 
 ## [Navigation menu](https://not-gov.uk/components/navigation-menu) — Unofficial
 - Purpose: A component that provides users with a list of pages to choose from.
-- Use: see linked examples; no explicit use guidance on this page.
+- Use: no explicit use guidance in the snapshot; evaluate the journey and [class map](classes.md).
 - Avoid: no explicit exclusion on this page; evaluate context.
 
 ## [Notification banner Experimental](https://not-gov.uk/components/notification-banner)
@@ -140,7 +140,7 @@ Indexed all 57 sitemap pages at https://not-gov.uk/sitemap (2026-11-27). This is
 
 ## [Page](https://not-gov.uk/components/page) — Unofficial
 - Purpose: A fully branded page with content sandwiched between the header and footer. Skip to main contentMy service
-- Use: see linked examples; no explicit use guidance on this page.
+- Use: no explicit use guidance in the snapshot; evaluate the journey and [class map](classes.md).
 - Avoid: no explicit exclusion on this page; evaluate context.
 
 ## [Pagination](https://not-gov.uk/components/pagination)
@@ -159,17 +159,17 @@ Indexed all 57 sitemap pages at https://not-gov.uk/sitemap (2026-11-27). This is
 - Avoid: no explicit exclusion on this page; evaluate context.
 
 ## [Radios](https://not-gov.uk/components/radios)
-- See live guidance and examples.
+- See [offline class map](classes.md) for implementation.
 - Use: Use the radios component when users can only select one option from a list.
 - Avoid: Do not use the radios component if users might need to select more than one option. In this case, you should use the checkboxes component instead.
 
 ## [Search box](https://not-gov.uk/components/search-box) — Unofficial / Experimental
 - Purpose: Collect user input with an unofficial, experimental form wrapper.
-- Use: see linked examples; no explicit use guidance on this page.
+- Use: no explicit use guidance in the snapshot; evaluate the journey and [class map](classes.md).
 - Avoid: no explicit exclusion on this page; evaluate context.
 
-## [Select Sort byRecently publishedRecently updatedMost viewsMost comments](https://not-gov.uk/components/select)
-- See live guidance and examples.
+## [Select](https://not-gov.uk/components/select)
+- See [offline class map](classes.md) for implementation.
 - Use: The select component should only be used as a last resort in public-facing services because research shows that some users find selects very difficult to use.
 - Avoid: no explicit exclusion on this page; evaluate context.
 
@@ -185,12 +185,12 @@ Indexed all 57 sitemap pages at https://not-gov.uk/sitemap (2026-11-27). This is
 
 ## [Standalone input](https://not-gov.uk/components/standalone-input) — Unofficial / Experimental
 - Purpose: Collect user input with an unofficial, experimental form wrapper.
-- Use: see linked examples; no explicit use guidance on this page.
+- Use: no explicit use guidance in the snapshot; evaluate the journey and [class map](classes.md).
 - Avoid: no explicit exclusion on this page; evaluate context.
 
 ## [Summary card](https://not-gov.uk/components/summary-card) — Internal
 - Purpose: A component to split multiple summary lists.
-- Use: see linked examples; no explicit use guidance on this page.
+- Use: no explicit use guidance in the snapshot; evaluate the journey and [class map](classes.md).
 - Avoid: no explicit exclusion on this page; evaluate context.
 
 ## [Summary list](https://not-gov.uk/components/summary-list)
@@ -205,8 +205,8 @@ Indexed all 57 sitemap pages at https://not-gov.uk/sitemap (2026-11-27). This is
 
 ## [Tabs](https://not-gov.uk/components/tabs)
 - Purpose: The tabs component lets users navigate between related sections of content, displaying one section at a time.
-- Use: Tabs can be a helpful way of letting users quickly switch between related information if:
-- Avoid: Do not use the tabs component if the total amount of content the tabs contain will make the page slow to load. For this reason, do not use the tabs component as a form of page navigation.
+- Use: For short related sections where switching in place helps users compare content.
+- Avoid: Slow-to-load large sections or page navigation.
 
 ## [Tag](https://not-gov.uk/components/tag)
 - Purpose: A component to display the status of something. Completed
@@ -219,18 +219,18 @@ Indexed all 57 sitemap pages at https://not-gov.uk/sitemap (2026-11-27). This is
 - Avoid: Try to simplify the service before you use a task list. If you’re able to reduce the number of tasks or steps involved, you might not need one.
 
 ## [Text input](https://not-gov.uk/components/text-input)
-- See live guidance and examples.
+- See [offline class map](classes.md) for implementation.
 - Use: Use the text input component when you need to let users enter text that’s no longer than a single line, such as their name or phone number.
 - Avoid: Do not use the text input component if you need to let users enter longer answers that might span multiple lines. In this case, you should use the textarea component.
 
 ## [Textarea](https://not-gov.uk/components/textarea)
-- See live guidance and examples.
+- See [offline class map](classes.md) for implementation.
 - Use: Use the textarea component when you need to let users enter an amount of text that’s longer than a single line.
 - Avoid: Users can find open-ended questions difficult to answer. It might be better to break up one complex question into a series of simple ones, for example where users can select from options using radios.
 
 ## [Visually hidden](https://not-gov.uk/components/visually-hidden) — Internal
 - Purpose: Invisible text that can be read by software such as screen-readers. Error: Something went wrong
-- Use: see linked examples; no explicit use guidance on this page.
+- Use: no explicit use guidance in the snapshot; evaluate the journey and [class map](classes.md).
 - Avoid: no explicit exclusion on this page; evaluate context.
 
 ## [Warning text](https://not-gov.uk/components/warning-text)
@@ -240,7 +240,7 @@ Indexed all 57 sitemap pages at https://not-gov.uk/sitemap (2026-11-27). This is
 
 ## [Width container](https://not-gov.uk/components/width-container) — Pseudo-component
 - Purpose: A simple container to limit the width of its contents.
-- Use: see linked examples; no explicit use guidance on this page.
+- Use: no explicit use guidance in the snapshot; evaluate the journey and [class map](classes.md).
 - Avoid: no explicit exclusion on this page; evaluate context.
 
 ## [Working on and contributing to NotGovUK](https://not-gov.uk/contributing)

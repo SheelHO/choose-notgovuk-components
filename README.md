@@ -1,6 +1,6 @@
 # Choose NotGovUK components
 
-A standalone [Pi skill](https://github.com/badlogic/pi-mono) for choosing and implementing NotGovUK React components using documented usage rules and the actual package source. Includes a 57-page [website catalogue](reference/catalogue.md) and [source guide](reference/source-guide.md).
+A standalone [Pi skill](https://github.com/badlogic/pi-mono) for choosing and implementing NotGovUK React components using documented usage rules and the actual package source. Includes an offline 57-page [usage catalogue](reference/catalogue.md), [component/CSS class map](reference/classes.md) and [source guide](reference/source-guide.md). No web lookup needed for component or class selection.
 
 Install:
 
