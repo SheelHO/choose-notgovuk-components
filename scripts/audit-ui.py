@@ -80,13 +80,22 @@ def scan_file(path):
             continue
         rx = re.compile(pat)
         for i, line in enumerate(lines, 1):
+            if rid == "error-wording":
+                # The Design System's own failure-page headings use "Sorry" for serious system failures.
+                line = re.sub(r"Sorry, (?:there is a problem with the service|the service is unavailable)", "", line)
             if rx.search(line):
                 out.append(dict(file=path, line=i, rule=rid, severity=sev, point=point, message=msg))
     if ext in {".tsx", ".jsx", ".html", ".njk"}:
-        h1s = [i for i, ln in enumerate(lines, 1) if re.search(r"<h1\b", ln)]
-        if len(h1s) > 1:
-            out.append(dict(file=path, line=h1s[1], rule="multiple-h1", severity="warn", point="4",
-                            message="More than one <h1> in this file. A page has one h1, and on question pages it is the question."))
+        # Count <h1> per exported component, since one file can hold several page components.
+        starts = [i for i, ln in enumerate(lines) if re.match(r"export (?:const|function|default function)\b", ln)] or [0]
+        bounds = starts + [len(lines)]
+        if starts[0] != 0:
+            bounds = [0] + bounds
+        for a, b in zip(bounds, bounds[1:]):
+            h1s = [i for i in range(a, b) if re.search(r"<h1\b", lines[i])]
+            if len(h1s) > 1:
+                out.append(dict(file=path, line=h1s[1] + 1, rule="multiple-h1", severity="warn", point="4",
+                                message="More than one <h1> in this page or component. A page has one h1, and on question pages it is the question."))
         if "ErrorMessage" in text and "ErrorSummary" not in text:
             out.append(dict(file=path, line=1, rule="error-without-summary", severity="warn", point="4",
                             message="ErrorMessage used without an ErrorSummary. Always show a summary at the top, even for one error."))

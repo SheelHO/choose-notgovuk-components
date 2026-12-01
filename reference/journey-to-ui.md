@@ -110,7 +110,7 @@ Pattern pages are in [design-system-practice.md](design-system-practice.md) sect
 | Skip to content | | `SkipLink` | Every page |
 | Search | | `SearchBox` (unofficial) | Case-working or content search, with justification |
 
-**No NotGovUK component in the v0.19.5 snapshot:** accordion, character count, password input, exit this page, feedback, language navigation. Check the installed package first. Otherwise use Design System markup and classes, and note it as a deviation.
+**No NotGovUK component in the v0.19.5 snapshot:** accordion, character count, password input, exit this page, feedback, language navigation. Check the installed package first. The NotGovUK stylesheet also has no styles for the first four, so the `govuk-*` markup alone will look unstyled. Take the Sass and script from `govuk-frontend` (a dependency of NotGovUK) and note the deviation. [`templates/SensitiveService.tsx`](../templates/SensitiveService.tsx) shows the pattern for Exit this page. `Checkboxes` accepts an `exclusive` option flag but ignores it.
 
 ## 6. Rules to apply on every page
 

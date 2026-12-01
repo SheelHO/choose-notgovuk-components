@@ -1,0 +1,27 @@
+{
+  "name": "journey-harness",
+  "private": true,
+  "type": "module",
+  "description": "Clickable journey built from ../../templates, driven by Playwright in a real browser",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node build.mjs && node journey.mjs",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@not-govuk/components": "^0.19.5",
+    "axe-core": "^4.10.0",
+    "esbuild": "^0.25.0",
+    "govuk-frontend": "^6.6.0",
+    "playwright-core": "^1.50.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-router": "^8.0.0",
+    "sass": "^1.80.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "typescript": "^5.6.0"
+  }
+}

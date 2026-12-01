@@ -1,0 +1,6 @@
+node_modules/
+scripts/package-lock.json
+__pycache__/
+tests/journey-harness/node_modules/
+tests/journey-harness/dist/
+tests/journey-harness/package-lock.json

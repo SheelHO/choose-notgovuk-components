@@ -12,6 +12,19 @@ Purpose: judge, from what is actually in the repo and the artefacts the team can
 
 Never rate Evidenced from assertion. If you cannot cite a file, line, command output or document, it is at most Needs team evidence.
 
+## Step 0: Does this service need an assessment?
+
+Source: [Check if you need to meet the Service Standard or get an assessment](https://www.gov.uk/service-manual/digital-by-default/scope-of-the-standard) (read 2026-11-30). Apply this before anything else, and tell the person what you concluded and why. Do not decide it for them if the facts are unknown. List what to confirm with the department's assessment team.
+
+- **Who must be assessed:** transactional services in **central government**. A service is transactional if users can exchange information, money, permission, goods or services, or submit personal information that changes a government record. This includes **internal services** used only by civil servants.
+- **Volume decides the panel, not whether to assess.** More than **100,000** transactions a year, or civil servants in more than one organisation using it: cross-government panel. Everything else that needs assessment: department panel.
+- **The 10,000 figure is a narrow exemption.** You can skip assessment only if you use an assured form-building platform **and** expect fewer than 10,000 transactions a year. The department may still require a lighter review (for example an expert design or content review).
+- **Other routes in:** a service that does not meet the criteria can ask for a voluntary assessment. If assessment is a condition of spend-control approval, it is mandatory.
+- **Adaptations:** non-transactional services (websites, calculators) need not publish the mandatory KPIs but should still collect data on task completion. Staff services can use a relaxed uptime approach with downtime outside office hours. Services not on GOV.UK can use Design System patterns but should not look like GOV.UK.
+- **Not covered by the page:** rules for local government and other public bodies (local government is pointed to peer review via the LocalGov Digital Slack channel), and who makes the final call. Say so, and point to the department assessment team (or the #standard-assessments channel on cross-government Slack if there is none).
+
+Even when no formal assessment applies, the self-assessment below is still a useful quality check.
+
 ## Step 1: Gather
 
 - Phase (alpha, beta, live) and audience (public or staff). Expectations rise with phase: beta needs an accessibility audit and assistive-technology testing, a cookies page and accessibility statement before public beta, and published performance data for live.
@@ -29,6 +42,34 @@ It scans `.tsx`, `.jsx`, `.html`, `.njk`, `.scss` and `.css` for known anti-patt
 
 Fix each `error`. For each `warn`, either fix or write down the research or constraint that justifies it.
 
+## Step 2b: Run the accessibility check on the running app
+
+```sh
+cd scripts && npm install                      # axe-core + playwright-core, no browser download
+node a11y-check.mjs http://localhost:3000/ http://localhost:3000/full-name [--json]
+```
+
+It opens each page in a real Chrome or Chromium (set `CHROME_PATH` if needed) and runs axe-core with WCAG 2.0, 2.1 and 2.2 A and AA rules, a 320px reflow check, a keyboard walk (first stop should be a skip link, every stop needs a visible focus indicator, no positive tabindex), and one-h1, title and lang checks. WCAG-tied failures, keyboard problems and page-level overflow fail the check (exit 1). Best-practice-only findings and data tables that scroll sideways are reported as advice. Include error states: submit each form empty and with bad input, then check the error page too. Pages that need sign-in must be checked from an authenticated session or from rendered HTML.
+
+It cannot test screen reader announcements, focus management driven by client script on a static render, content quality, or what real users find hard.
+
+## Step 2b+: Check the error pattern and the wording
+
+```sh
+node scripts/flow-check.mjs http://localhost:3000/full-name http://localhost:3000/event-date
+python3 scripts/content-check.py path/to/src
+```
+
+`flow-check.mjs` submits each question page empty in Chrome and checks the validation pattern, including focus on the summary and on the field, the "Error:" title, and axe on the error state. `content-check.py` checks the wording against the GOV.UK style guide. Fix each `warn`, and read each `info` and judge it. Both are static or scripted: they find likely problems and say nothing about whether users understand the service.
+
+## Step 2c: Generate the evidence pack
+
+```sh
+python3 scripts/evidence-pack.py spec.md --service "<name>" --phase <phase> --out evidence/
+```
+
+It reads the UI spec table and drafts `deviation-log.md` (every Unofficial, experimental, custom or use-with-care component and the shell), `research-questions.md` (per page, from its pattern and components) and `show-and-tell.md`. Treat the outputs as prompts. Rate point 13 Evidenced only once the deviation log is filled in with real justifications. It lists only components named in the spec, so check the built UI too (the audit script's `unofficial` rule helps).
+
 ## Step 3: Manual checks the script cannot do
 
 Do these against the running app (desktop and mobile widths, keyboard only, 200% zoom, JS disabled where the pattern supports it):
@@ -39,7 +80,8 @@ Do these against the running app (desktop and mobile widths, keyboard only, 200%
 - Check answers page exists before submission where answers are collected, with change links that have hidden context.
 - Confirmation page: panel, reference number, what happens next, contact route, feedback.
 - Failure pages exist and are plain: page not found, problem with the service, service unavailable, session timeout.
-- Cookies page and consent behaviour are in place if any non-essential cookie is set.
+- Cookies page and consent behaviour are in place if any non-essential cookie is set (structure in [content-packs.md](content-packs.md) section 1). First visit defaults to "No"; no non-essential cookie is set before consent.
+- Emails, texts and letters follow the rules in content-packs.md sections 4 and 5, and the service has one list of every message it sends.
 - Phase banner on service.gov.uk services in alpha or beta.
 - Alternative route is visible: phone, post or assisted digital, with hours and cost.
 - Content: sentence case, plain English, descriptive links, button labels name the action, no jargon or internal codes in user messages.
@@ -54,13 +96,13 @@ Use this table. "UI evidence" is what you can check from the repo and running ap
 | 1 | Understand users and needs | Research-driven copy; analytics hooks present | Research plan and findings, personas or needs in users' words, research with people with access needs |
 | 2 | Solve a whole problem | Start and end links, no dead ends, no duplicate data entry, adjacent-service links | Journey map before and after the service, scope rationale, alternatives considered |
 | 3 | Join up across channels | Phone, post and assisted-digital route shown; wording matches letters and emails | Offline touchpoints tested, front-line staff involvement, channel plans |
-| 4 | Simple to use | Design System patterns followed, audit script clean, mobile layouts, error handling complete, content rules met | Usability test results across rounds and devices, task success evidence |
-| 5 | Everyone can use it | Semantic HTML, labels, focus, contrast, error pattern, no placeholder labels, WCAG 2.2 checks, accessibility statement page, Welsh/other language if applicable | Independent audit against WCAG 2.2 AA with fixes verified, assistive-technology user testing on the real build, assisted digital support |
+| 4 | Simple to use | Design System patterns followed, audit and content-check scripts clean, flow-check passes on every question page, mobile layouts, error handling complete, content rules met | Usability test results across rounds and devices, task success evidence |
+| 5 | Everyone can use it | Semantic HTML, labels, focus, contrast, error pattern, no placeholder labels, WCAG 2.2 checks, accessibility statement page ([content-packs.md](content-packs.md) section 2), Welsh/other language if applicable | Independent audit against WCAG 2.2 AA with fixes verified, assistive-technology user testing on the real build, assisted digital support |
 | 6 | Multidisciplinary team | n/a | Roles including content designer, interaction designer, researcher, service owner; post-live resourcing |
 | 7 | Agile ways of working | Small, frequent commits and releases visible in history | Ways of working, governance, show-and-tells, roadmap |
 | 8 | Iterate and improve frequently | Component-based UI, tests, CI that make change cheap | Changes made because of research or analytics, a cadence, a backlog |
 | 9 | Secure and private | No secrets in client code, dependency audit, secure cookies, CSP, minimal data collection, no sensitive data in URLs or logs, usable security flows | Threat model, security plan, DPIA, pen test, third-party due diligence |
-| 10 | Success and performance data | Analytics events for start, completion, drop-off, errors, with consent handled | KPI framework tied to user needs, baselines, cost per transaction, published data plan |
+| 10 | Success and performance data | Analytics events for start, completion, drop-off, errors, with consent handled (see [performance-data.md](performance-data.md) section 4) | KPI framework tied to user needs, baselines for the 4 mandatory KPIs (completion rate, user satisfaction, cost per transaction, digital take-up), published data plan, monthly publication |
 | 11 | Right tools and technology | Standard HTML/CSS/JS, progressive enhancement where practical, performance budget | Build-or-buy decisions, total cost of ownership, legacy plan, AI use disclosure |
 | 12 | Open source code | Repo visibility, licence file, no secrets | Open repo from alpha or beta, or an explicit reason it is closed |
 | 13 | Open standards, common components, patterns | Official components and patterns used; deviations listed; Unofficial components justified | Deviation log, contributions to the Design System, open data or API standards |
